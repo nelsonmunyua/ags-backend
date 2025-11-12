@@ -19,11 +19,7 @@ class User extends Authenticatable implements JWTSubject
      *
      * @var list<string>
      */
-    protected $fillable = [
-        'name',
-        'email',
-        'password',
-    ];
+    protected $guarded = [];
 
     /**
      * The attributes that should be hidden for serialization.
@@ -46,37 +42,6 @@ class User extends Authenticatable implements JWTSubject
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
-    }
-
-    // Relationships
-    public function roles() {
-        return $this->belongsToMany(Role::class);
-    }
-
-    // Helper methods to check roles
-    public function hasRole($roleName)
-    {
-        return $this->roles()->where('name', $roleName)->exists();
-    }
-
-    public function isSuperAdmin()
-    {
-        return $this->hasRole('super_admin');
-    }
-
-    public function isAdmin()
-    {
-        return $this->hasRole('admin');
-    }
-
-    public function isAgent()
-    {
-        return $this->hasRole('agent');
-    }
-
-    public function isUser()
-    {
-        return $this->hasRole('user');
     }
 
      // Rest omitted for brevity
